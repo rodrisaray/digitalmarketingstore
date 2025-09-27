@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rodrisa Ray | Digital Marketing & Youth Empowerment</title>
+  <meta name="description" content="Digital marketing, youth empowerment, portfolio, and free resources by Rodrisa Ray.">
+
+  <!-- Tailwind CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+  <!-- Font Awesome (icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Google Analytics (GA4) - REPLACE with your Measurement ID (G-XXXXXXX) -->
+  <!-- If you don't want GA, remove this block -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_GA4_MEASUREMENT_ID"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'YOUR_GA4_MEASUREMENT_ID', { 'anonymize_ip': true });
+  </script>
+
+  <style>
+    /* --- Core styles & small animations --- */
+    body { -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+    .fade-in { opacity:0; transform: translateY(20px); transition: all 0.6s ease; }
+    .fade-in.show { opacity:1; transform: translateY(0); }
+
+    /* hero gradient background */
+    #hero { position:relative; overflow:hidden; min-height: 100vh; }
+    #hero-gradient{ background: linear-gradient(270deg,#4F46E5,#9333EA,#8B5CF6,#4F46E5); background-size:800% 800%; animation: heroGradient 12s ease infinite; position:absolute; inset:0; z-index:0; }
+    @keyframes heroGradient{ 0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%} }
+    #hero-content{ position:relative; z-index:10; text-align:center; padding:3rem 1rem; }
+
+    /* particles container */
+    #tsparticles { position:absolute; inset:0; z-index:5; pointer-events:none; }
+
+    /* service icons animation */
+    .service-icon { font-size:2rem; color:#4F46E5; transition: transform .3s ease, color .3s ease; }
+    .service-card:hover .service-icon { transform: rotate(12deg) scale(1.15); color:#9333EA; }
+
+    /* social sparkle */
+    @keyframes sparkle { 0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.25);opacity:0.75;} }
+    .social-link:hover { animation: sparkle .6s ease-in-out infinite alternate; }
+
+    /* CTA neon gradient */
+    .cta-button {
+      display:inline-block; padding:.75rem 1.5rem; border-radius:9999px; font-weight:600; color:white; text-decoration:none;
+      background: linear-gradient(270deg,#4F46E5,#9333EA,#8B5CF6,#4F46E5); background-size:800% 800%;
+      box-shadow: 0 0 10px #9333EA, 0 0 20px #9333EA, 0 0 30px #9333EA;
+      transition: transform .25s ease;
+      animation: gradientMove 6s ease infinite, neonGlow 1.6s ease-in-out infinite alternate;
+    }
+    .cta-button:hover { transform: scale(1.04); }
+    @keyframes gradientMove { 0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%} }
+    @keyframes neonGlow { 0%{box-shadow:0 0 8px #8B5CF6}50%{box-shadow:0 0 18px #C084FC}100%{box-shadow:0 0 8px #8B5CF6} }
+
+    /* responsive spacing fix for navbar offset */
+    main { padding-top: 72px; } /* header height */
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Header / Navbar -->
+  <header class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 shadow">
+    <nav class="max-w-6xl mx-auto flex items-center justify-between p-4">
+      <div class="flex items-center space-x-3">
+        <div class="text-indigo-600 font-bold text-lg">Rodrisa Ray</div>
+        <div class="text-sm text-gray-500 hidden md:block">Digital Marketing & Youth Empowerment</div>
+      </div>
+
+      <div class="space-x-4 text-sm hidden md:inline-flex">
+        <a href="#hero" class="hover:text-indigo-600">Home</a>
+        <a href="#about" class="hover:text-indigo-600">About</a>
+        <a href="#services" class="hover:text-indigo-600">Services</a>
+        <a href="#portfolio" class="hover:text-indigo-600">Portfolio</a>
+        <a href="#testimonials" class="hover:text-indigo-600">Testimonials</a>
+        <a href="#cta" class="hover:text-indigo-600">Contact</a>
+      </div>
+
+      <!-- mobile nav (simple) -->
+      <div class="md:hidden">
+        <label for="nav-toggle" class="cursor-pointer p-2 rounded hover:bg-gray-100">
+          <i class="fas fa-bars"></i>
+        </label>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="hero" class="relative flex items-center justify-center text-white">
+      <div id="hero-gradient" aria-hidden="true"></div>
+      <div id="tsparticles" aria-hidden="true"></div>
+
+      <div id="hero-content" class="max-w-4xl mx-auto px-6 py-24">
+        <h1 class="text-3xl md:text-5xl font-bold mb-4 fade-in">Think Smart. Speak Clear. Shine Online.</h1>
+        <p class="text-base md:text-xl mb-6 fade-in">Digital marketing training, youth empowerment programs, and practical tools to grow your brand.</p>
+        <div class="flex flex-col sm:flex-row gap-4 items-center justify-center">
+          <a href="#cta" class="cta-button fade-in">Get the Free eBook</a>
+          <a href="#services" class="bg-white text-indigo-600 px-4 py-2 rounded-full shadow hover:bg-gray-100 transition">See Services</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-16 px-6 max-w-5xl mx-auto text-center">
+      <h2 class="text-2xl md:text-3xl font-bold mb-4 fade-in">About</h2>
+      <p class="text-gray-700 fade-in">We teach simple, practical marketing and tech skills for youth and small teams. Learn campaigns, analytics, and tools that work today.</p>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="py-16 px-6 bg-gray-100">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-2xl md:text-3xl font-bold text-center mb-8 fade-in">Services</h2>
+        <div class="grid gap-6 md:grid-cols-3">
+          <div class="p-6 bg-white rounded-xl shadow service-card fade-in">
+            <i class="fas fa-bullhorn service-icon mb-4"></i>
+            <h3 class="font-semibold text-lg mb-2">Marketing Campaigns</h3>
+            <p class="text-sm text-gray-600">Targeted ads, creative copy, and performance tracking.</p>
+          </div>
+          <div class="p-6 bg-white rounded-xl shadow service-card fade-in">
+            <i class="fas fa-chart-line service-icon mb-4"></i>
+            <h3 class="font-semibold text-lg mb-2">Analytics & SEO</h3>
+            <p class="text-sm text-gray-600">Data-driven decisions and search visibility improvements.</p>
+          </div>
+          <div class="p-6 bg-white rounded-xl shadow service-card fade-in">
+            <i class="fas fa-graduation-cap service-icon mb-4"></i>
+            <h3 class="font-semibold text-lg mb-2">Workshops & Training</h3>
+            <p class="text-sm text-gray-600">Hands-on sessions for youth and small teams.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="py-16 px-6 text-center">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-2xl md:text-3xl font-bold mb-6 fade-in">Portfolio</h2>
+        <div class="grid gap-6 md:grid-cols-3">
+          <div class="bg-white rounded shadow p-6 fade-in">Project A — Landing page + Ads</div>
+          <div class="bg-white rounded shadow p-6 fade-in">Project B — Social campaign</div>
+          <div class="bg-white rounded shadow p-6 fade-in">Project C — Training cohort</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="py-16 px-6 bg-gray-100">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-2xl md:text-3xl font-bold mb-6 fade-in">Testimonials</h2>
+        <div class="space-y-4">
+          <blockquote class="bg-white p-6 rounded shadow fade-in">“Great results in 3 months.” — Client 1</blockquote>
+          <blockquote class="bg-white p-6 rounded shadow fade-in">“Workshops were clear and practical.” — Client 2</blockquote>
+          <blockquote class="bg-white p-6 rounded shadow fade-in">“Youth loved the hands-on lessons.” — Client 3</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATA DASHBOARD (Looker Studio embed) -->
+    <section id="data" class="py-12 px-6 text-center">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-2xl md:text-3xl font-bold mb-4 fade-in">Live Reports</h2>
+        <!-- Replace the src below with your Looker Studio (Google Data Studio) share link -->
+        <div class="aspect-w-16 aspect-h-9 max-w-4xl mx-auto bg-white rounded shadow overflow-hidden">
+          <iframe src="YOUR_LOOKER_STUDIO_EMBED_URL" title="Looker Studio Report" frameborder="0" style="width:100%;height:100%;" loading="lazy"></iframe>
+        </div>
+        <p class="text-sm text-gray-500 mt-3">Live analytics & campaign dashboards (replace with your Looker Studio public/embed link).</p>
+      </div>
+    </section>
+
+    <!-- CTA + Integrations -->
+    <section id="cta" class="py-16 px-6 bg-indigo-600 text-white">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-2xl md:text-3xl font-bold mb-2 fade-in">Get the Free eBook & Join Our List</h2>
+        <p class="mb-6 text-gray-100 fade-in">Download “Think Smart, Speak Clear, Shine Online” — short practical lessons for marketers and learners.</p>
+
+        <!-- Mailchimp (simple embed) - REPLACE with your Mailchimp form action URL -->
+        <form action="YOUR_MAILCHIMP_FORM_ACTION_URL" method="post" target="_blank" class="flex flex-col sm:flex-row gap-3 justify-center mb-4">
+          <input type="email" name="EMAIL" placeholder="Enter email" required class="px-4 py-2 rounded text-gray-800" />
+          <button type="submit" class="cta-button">Subscribe</button>
+        </form>
+
+        <!-- HubSpot form embed (optional) - REPLACE with your HubSpot embed script if used -->
+        <!-- Example placeholder: replace data-portal-id / data-form-id with your HubSpot values -->
+        <div id="hubspot-form" class="mb-4">
+          <!-- If you use HubSpot, paste HubSpot's embed script in place of the_comment below.
+               Example (paste only if you use HubSpot):
+               <script src="https://js.hsforms.net/forms/v2.js"></script>
+               <script>
+                 hbspt.forms.create({ region: "na1", portalId: "YOUR_PORTAL_ID", formId: "YOUR_FORM_ID", target: "#hubspot-form" });
+               </script>
+          -->
+          <!-- HubSpot form placeholder - remove if not used -->
+        </div>
+
+        <!-- Google Drive eBook link -->
+        <div class="mt-4">
+          <a href="YOUR_GOOGLE_DRIVE_EBOOK_LINK" target="_blank" class="bg-white text-indigo-600 px-5 py-2 rounded-full shadow hover:bg-gray-100">📖 Download eBook (Google Drive)</a>
+        </div>
+
+        <!-- Zapier webhook example (to push signups to Trello via Zapier) -->
+        <!-- Replace YOUR_ZAPIER_WEBHOOK_URL with your Zapier webhook URL -->
+        <div class="mt-6 text-sm text-gray-200">
+          <p>Or use this quick form to create a Trello card (via Zapier):</p>
+          <form id="zapier-form" action="YOUR_ZAPIER_WEBHOOK_URL" method="POST" class="mt-3 flex flex-col sm:flex-row gap-2 justify-center" target="_blank">
+            <input name="name" type="text" placeholder="Your name" class="px-3 py-2 rounded text-gray-800" required />
+            <input name="email" type="email" placeholder="Email" class="px-3 py-2 rounded text-gray-800" required />
+            <button type="submit" class="bg-white text-indigo-600 px-4 py-2 rounded">Send to Trello</button>
+          </form>
+          <p class="mt-2 text-xs">This posts to your Zapier webhook — set Zapier to create a Trello card from the webhook payload.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SOCIAL LINKS -->
+    <section id="social" class="py-12 px-6 text-center">
+      <div class="max-w-3xl mx-auto">
+        <h3 class="text-xl font-bold mb-4">Follow Us</h3>
+        <div class="flex gap-4 justify-center flex-wrap">
+          <a href="https://facebook.com" class="social-link hover:text-indigo-600">Facebook</a>
+          <a href="https://instagram.com" class="social-link hover:text-pink-500">Instagram</a>
+          <a href="https://linkedin.com" class="social-link hover:text-blue-500">LinkedIn</a>
+          <a href="https://youtube.com" class="social-link hover:text-red-500">YouTube</a>
+          <a href="https://twitter.com" class="social-link hover:text-sky-500">X / Twitter</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-300 py-8">
+      <div class="max-w-6xl mx-auto text-center">
+        <p>© 2025 Rodrisa Ray. All rights reserved.</p>
+        <p class="text-sm mt-2">Built for Cloudflare Free Plan • Replace placeholders with your real IDs before publishing</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- --- Scripts: tsParticles + small fade-in observer --- -->
+  <!-- tsParticles (lightweight) -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js" async></script>
+  <script>
+    // Initialize tsParticles (particles in hero)
+    (function(){
+      if(!window.tsParticles) return;
+      tsParticles.load("tsparticles", {
+        particles: {
+          number: { value: 50, density: { enable: true, area: 800 } },
+          color: { value: "#ffffff" },
+          shape: { type: "circle" },
+          opacity: { value: 0.7, random: true },
+          size: { value: 2, random: true },
+          move: { enable: true, speed: 0.9, direction: "none", outModes: { default: "out" } },
+          links: { enable: false }
+        },
+        interactivity: { events: { onhover: { enable: true, mode: "repulse" } }, modes: { repulse: { distance: 100 } } },
+        detectRetina: true
+      });
+    })();
+  </script>
+
+  <!-- Fade-in on scroll (small, performant) -->
+  <script>
+    (function(){
+      const els = document.querySelectorAll('.fade-in');
+      if('IntersectionObserver' in window){
+        const obs = new IntersectionObserver(entries=>{
+          entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); obs.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        els.forEach(el=>obs.observe(el));
+      } else {
+        // fallback for very old browsers
+        els.forEach(el=>el.classList.add('show'));
+      }
+    })();
+  </script>
+
+  <!-- OPTIONAL: HubSpot embed script (if you use HubSpot forms) -->
+  <!-- Replace YOUR_HUBSPOT_PORTAL_ID and YOUR_HUBSPOT_FORM_ID as needed and uncomment -->
+  <!--
+  <script src="https://js.hsforms.net/forms/v2.js"></script>
+  <script>
+    hbspt.forms.create({
+      region: "na1",
+      portalId: "YOUR_HUBSPOT_PORTAL_ID",
+      formId: "YOUR_HUBSPOT_FORM_ID",
+      target: "#hubspot-form"
+    });
+  </script>
+  -->
+
+  <!-- OPTIONAL: Google Drive viewer script is not required; links open Drive directly -->
+  <!-- HubSpot, Mailchimp, GA4, Looker Studio, Zapier require you to paste real IDs/URLs -->
+
+</body>
+</html>
