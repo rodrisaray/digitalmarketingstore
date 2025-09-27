@@ -3,42 +3,42 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Rodrisa Ray | Digital Marketing & Youth Empowerment</title>
-  <meta name="description" content="Digital marketing, youth empowerment, portfolio, and free resources by Rodrisa Ray.">
+  <title>Rodrisa Ray — Digital Marketing & Youth Empowerment</title>
+  <meta name="description" content="Digital marketing, youth empowerment, portfolio, pricing, eBook, and training by Rodrisa Ray.">
 
   <!-- Tailwind CSS (CDN) -->
   <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
 
   <!-- Font Awesome (icons) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-  <!-- Google Analytics (GA4) - REPLACE with your Measurement ID (G-XXXXXXX) -->
-  <!-- If you don't want GA, remove this block -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_GA4_MEASUREMENT_ID"></script>
+  <!-- Google Analytics (GA4) - OPTIONAL: replace with your Measurement ID -->
+  <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_GA4_MEASUREMENT_ID"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'YOUR_GA4_MEASUREMENT_ID', { 'anonymize_ip': true });
-  </script>
+  </script> -->
 
   <style>
-    /* --- Core styles & small animations --- */
+    /* Core animations & helpers */
+    html { scroll-behavior: smooth; }
     body { -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
-    .fade-in { opacity:0; transform: translateY(20px); transition: all 0.6s ease; }
-    .fade-in.show { opacity:1; transform: translateY(0); }
+    .fade-in { opacity: 0; transform: translateY(18px); transition: all 0.6s ease; }
+    .fade-in.show { opacity: 1; transform: translateY(0); }
 
-    /* hero gradient background */
-    #hero { position:relative; overflow:hidden; min-height: 100vh; }
-    #hero-gradient{ background: linear-gradient(270deg,#4F46E5,#9333EA,#8B5CF6,#4F46E5); background-size:800% 800%; animation: heroGradient 12s ease infinite; position:absolute; inset:0; z-index:0; }
-    @keyframes heroGradient{ 0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%} }
-    #hero-content{ position:relative; z-index:10; text-align:center; padding:3rem 1rem; }
-
-    /* particles container */
+    /* Hero gradient + layout */
+    #hero { position: relative; overflow: hidden; min-height: 88vh; }
+    #hero-gradient { position:absolute; inset:0; z-index:0;
+      background: linear-gradient(270deg,#4F46E5,#9333EA,#8B5CF6,#4F46E5);
+      background-size: 800% 800%; animation: heroGradient 12s ease infinite; }
+    @keyframes heroGradient {0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
     #tsparticles { position:absolute; inset:0; z-index:5; pointer-events:none; }
+    #hero-content { position:relative; z-index:10; text-align:center; padding:4rem 1rem; }
 
-    /* service icons animation */
-    .service-icon { font-size:2rem; color:#4F46E5; transition: transform .3s ease, color .3s ease; }
+    /* service icon hover */
+    .service-icon { font-size:2rem; color:#4F46E5; transition: transform .28s ease, color .28s ease; }
     .service-card:hover .service-icon { transform: rotate(12deg) scale(1.15); color:#9333EA; }
 
     /* social sparkle */
@@ -47,58 +47,73 @@
 
     /* CTA neon gradient */
     .cta-button {
-      display:inline-block; padding:.75rem 1.5rem; border-radius:9999px; font-weight:600; color:white; text-decoration:none;
+      display:inline-block; padding:.72rem 1.5rem; border-radius:9999px; font-weight:600; color:white; text-decoration:none;
       background: linear-gradient(270deg,#4F46E5,#9333EA,#8B5CF6,#4F46E5); background-size:800% 800%;
-      box-shadow: 0 0 10px #9333EA, 0 0 20px #9333EA, 0 0 30px #9333EA;
-      transition: transform .25s ease;
-      animation: gradientMove 6s ease infinite, neonGlow 1.6s ease-in-out infinite alternate;
+      box-shadow: 0 0 10px rgba(147,51,234,.9), 0 0 20px rgba(147,51,234,.8);
+      transition: transform .22s ease;
+      animation: gradientMove 6s ease infinite;
     }
-    .cta-button:hover { transform: scale(1.04); }
-    @keyframes gradientMove { 0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%} }
-    @keyframes neonGlow { 0%{box-shadow:0 0 8px #8B5CF6}50%{box-shadow:0 0 18px #C084FC}100%{box-shadow:0 0 8px #8B5CF6} }
+    .cta-button:hover { transform: scale(1.05); box-shadow: 0 0 18px rgba(192,132,252,.95), 0 0 28px rgba(192,132,252,.85); }
+    @keyframes gradientMove {0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 
-    /* responsive spacing fix for navbar offset */
-    main { padding-top: 72px; } /* header height */
+    /* pricing cards */
+    .price-card { transition: transform .2s ease, box-shadow .2s ease; }
+    .price-card:hover { transform: translateY(-6px); box-shadow: 0 10px 30px rgba(16,24,40,.12); }
+
+    /* helpers */
+    main { padding-top:72px; } /* header offset */
+    a:focus { outline: 3px solid rgba(99,102,241,.2); outline-offset: 3px; }
   </style>
 </head>
 <body class="bg-gray-50 text-gray-800">
 
-  <!-- Header / Navbar -->
+  <!-- NAVBAR -->
   <header class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 shadow">
     <nav class="max-w-6xl mx-auto flex items-center justify-between p-4">
       <div class="flex items-center space-x-3">
         <div class="text-indigo-600 font-bold text-lg">Rodrisa Ray</div>
-        <div class="text-sm text-gray-500 hidden md:block">Digital Marketing & Youth Empowerment</div>
+        <div class="hidden sm:block text-sm text-gray-500">Digital Marketing & Youth Empowerment</div>
       </div>
 
-      <div class="space-x-4 text-sm hidden md:inline-flex">
+      <div class="hidden sm:flex items-center space-x-5 text-sm">
         <a href="#hero" class="hover:text-indigo-600">Home</a>
         <a href="#about" class="hover:text-indigo-600">About</a>
         <a href="#services" class="hover:text-indigo-600">Services</a>
         <a href="#portfolio" class="hover:text-indigo-600">Portfolio</a>
         <a href="#testimonials" class="hover:text-indigo-600">Testimonials</a>
+        <a href="#pricing" class="hover:text-indigo-600">Pricing</a>
         <a href="#cta" class="hover:text-indigo-600">Contact</a>
       </div>
 
-      <!-- mobile nav (simple) -->
-      <div class="md:hidden">
-        <label for="nav-toggle" class="cursor-pointer p-2 rounded hover:bg-gray-100">
-          <i class="fas fa-bars"></i>
-        </label>
+      <div class="sm:hidden">
+        <details class="relative">
+          <summary class="cursor-pointer p-2 rounded hover:bg-gray-100"><i class="fas fa-bars"></i></summary>
+          <div class="absolute right-0 mt-2 w-48 bg-white rounded shadow-lg p-3">
+            <a class="block py-2 text-sm" href="#hero">Home</a>
+            <a class="block py-2 text-sm" href="#about">About</a>
+            <a class="block py-2 text-sm" href="#services">Services</a>
+            <a class="block py-2 text-sm" href="#portfolio">Portfolio</a>
+            <a class="block py-2 text-sm" href="#testimonials">Testimonials</a>
+            <a class="block py-2 text-sm" href="#pricing">Pricing</a>
+            <a class="block py-2 text-sm" href="#cta">Contact</a>
+          </div>
+        </details>
       </div>
     </nav>
   </header>
 
   <main>
+
     <!-- HERO -->
     <section id="hero" class="relative flex items-center justify-center text-white">
       <div id="hero-gradient" aria-hidden="true"></div>
       <div id="tsparticles" aria-hidden="true"></div>
 
-      <div id="hero-content" class="max-w-4xl mx-auto px-6 py-24">
-        <h1 class="text-3xl md:text-5xl font-bold mb-4 fade-in">Think Smart. Speak Clear. Shine Online.</h1>
-        <p class="text-base md:text-xl mb-6 fade-in">Digital marketing training, youth empowerment programs, and practical tools to grow your brand.</p>
-        <div class="flex flex-col sm:flex-row gap-4 items-center justify-center">
+      <div id="hero-content" class="max-w-4xl mx-auto">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 fade-in">Think Smart. Speak Clear. Shine Online.</h1>
+        <p class="text-base md:text-lg mb-6 text-indigo-100 fade-in">Practical digital marketing training, youth workshops, and tools you can use today.</p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <a href="#cta" class="cta-button fade-in">Get the Free eBook</a>
           <a href="#services" class="bg-white text-indigo-600 px-4 py-2 rounded-full shadow hover:bg-gray-100 transition">See Services</a>
         </div>
@@ -107,8 +122,8 @@
 
     <!-- ABOUT -->
     <section id="about" class="py-16 px-6 max-w-5xl mx-auto text-center">
-      <h2 class="text-2xl md:text-3xl font-bold mb-4 fade-in">About</h2>
-      <p class="text-gray-700 fade-in">We teach simple, practical marketing and tech skills for youth and small teams. Learn campaigns, analytics, and tools that work today.</p>
+      <h2 class="text-2xl md:text-3xl font-bold mb-4 fade-in">About Rodrisa Ray</h2>
+      <p class="text-gray-700 fade-in">We teach simple, practical marketing and analytics skills that help youth and small teams get real results. Learn how to build landing pages, run campaigns, and measure what matters.</p>
     </section>
 
     <!-- SERVICES -->
@@ -124,12 +139,12 @@
           <div class="p-6 bg-white rounded-xl shadow service-card fade-in">
             <i class="fas fa-chart-line service-icon mb-4"></i>
             <h3 class="font-semibold text-lg mb-2">Analytics & SEO</h3>
-            <p class="text-sm text-gray-600">Data-driven decisions and search visibility improvements.</p>
+            <p class="text-sm text-gray-600">Data-driven decisions and organic growth strategies.</p>
           </div>
           <div class="p-6 bg-white rounded-xl shadow service-card fade-in">
             <i class="fas fa-graduation-cap service-icon mb-4"></i>
             <h3 class="font-semibold text-lg mb-2">Workshops & Training</h3>
-            <p class="text-sm text-gray-600">Hands-on sessions for youth and small teams.</p>
+            <p class="text-sm text-gray-600">Hands-on courses to empower youth and teams.</p>
           </div>
         </div>
       </div>
@@ -140,9 +155,9 @@
       <div class="max-w-6xl mx-auto">
         <h2 class="text-2xl md:text-3xl font-bold mb-6 fade-in">Portfolio</h2>
         <div class="grid gap-6 md:grid-cols-3">
-          <div class="bg-white rounded shadow p-6 fade-in">Project A — Landing page + Ads</div>
-          <div class="bg-white rounded shadow p-6 fade-in">Project B — Social campaign</div>
-          <div class="bg-white rounded shadow p-6 fade-in">Project C — Training cohort</div>
+          <article class="bg-white rounded shadow p-6 fade-in">Project A — Landing page + Ads</article>
+          <article class="bg-white rounded shadow p-6 fade-in">Project B — Social campaign</article>
+          <article class="bg-white rounded shadow p-6 fade-in">Project C — Training cohort</article>
         </div>
       </div>
     </section>
@@ -159,58 +174,104 @@
       </div>
     </section>
 
-    <!-- DATA DASHBOARD (Looker Studio embed) -->
-    <section id="data" class="py-12 px-6 text-center">
-      <div class="max-w-6xl mx-auto">
-        <h2 class="text-2xl md:text-3xl font-bold mb-4 fade-in">Live Reports</h2>
-        <!-- Replace the src below with your Looker Studio (Google Data Studio) share link -->
-        <div class="aspect-w-16 aspect-h-9 max-w-4xl mx-auto bg-white rounded shadow overflow-hidden">
-          <iframe src="YOUR_LOOKER_STUDIO_EMBED_URL" title="Looker Studio Report" frameborder="0" style="width:100%;height:100%;" loading="lazy"></iframe>
+    <!-- PRICING -->
+    <section id="pricing" class="py-16 px-6">
+      <div class="max-w-6xl mx-auto text-center">
+        <h2 class="text-2xl md:text-3xl font-bold mb-6 fade-in">Pricing</h2>
+        <div class="grid gap-6 md:grid-cols-3">
+          <div class="bg-white rounded-xl p-6 price-card fade-in">
+            <h3 class="text-xl font-semibold mb-2">Starter</h3>
+            <p class="text-3xl font-bold mb-4">Free</p>
+            <ul class="text-sm text-gray-600 mb-4 space-y-2 text-left">
+              <li>✔️ Basic newsletter</li>
+              <li>✔️ Free eBook</li>
+              <li>✔️ Access to public resources</li>
+            </ul>
+            <a href="#cta" class="bg-indigo-600 text-white px-4 py-2 rounded-full">Get Started</a>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 price-card shadow-lg fade-in">
+            <h3 class="text-xl font-semibold mb-2">Pro</h3>
+            <p class="text-3xl font-bold mb-4">₹999 / mo</p>
+            <ul class="text-sm text-gray-600 mb-4 space-y-2 text-left">
+              <li>✔️ Everything in Starter</li>
+              <li>✔️ Monthly group coaching</li>
+              <li>✔️ Project review</li>
+            </ul>
+            <a href="YOUR_BUY_EBOOK_LINK" class="bg-yellow-400 text-gray-900 px-4 py-2 rounded-full">Buy / Subscribe</a>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 price-card fade-in">
+            <h3 class="text-xl font-semibold mb-2">Agency</h3>
+            <p class="text-3xl font-bold mb-4">Custom</p>
+            <ul class="text-sm text-gray-600 mb-4 space-y-2 text-left">
+              <li>✔️ Everything in Pro</li>
+              <li>✔️ Dedicated support</li>
+              <li>✔️ Custom campaigns</li>
+            </ul>
+            <a href="#contact" class="bg-indigo-600 text-white px-4 py-2 rounded-full">Contact Sales</a>
+          </div>
         </div>
-        <p class="text-sm text-gray-500 mt-3">Live analytics & campaign dashboards (replace with your Looker Studio public/embed link).</p>
       </div>
     </section>
 
-    <!-- CTA + Integrations -->
+    <!-- LIVE REPORTS (Looker Studio embed) -->
+    <section id="data" class="py-12 px-6 text-center">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-2xl md:text-3xl font-bold mb-4 fade-in">Live Reports</h2>
+        <div class="aspect-w-16 aspect-h-9 max-w-4xl mx-auto bg-white rounded shadow overflow-hidden">
+          <!-- REPLACE with your Looker Studio (Google Data Studio) embed URL -->
+          <iframe src="YOUR_LOOKER_STUDIO_EMBED_URL" title="Looker Studio Report" frameborder="0" style="width:100%;height:100%;" loading="lazy"></iframe>
+        </div>
+        <p class="text-sm text-gray-500 mt-3">Live campaign & analytics dashboards.</p>
+      </div>
+    </section>
+
+    <!-- CTA + Signups + Integrations -->
     <section id="cta" class="py-16 px-6 bg-indigo-600 text-white">
       <div class="max-w-3xl mx-auto text-center">
         <h2 class="text-2xl md:text-3xl font-bold mb-2 fade-in">Get the Free eBook & Join Our List</h2>
-        <p class="mb-6 text-gray-100 fade-in">Download “Think Smart, Speak Clear, Shine Online” — short practical lessons for marketers and learners.</p>
+        <p class="mb-6 text-indigo-100 fade-in">Download “Think Smart, Speak Clear, Shine Online” — practical lessons for marketers and learners.</p>
 
-        <!-- Mailchimp (simple embed) - REPLACE with your Mailchimp form action URL -->
+        <!-- MAILCHIMP FORM (REPLACE action) -->
         <form action="YOUR_MAILCHIMP_FORM_ACTION_URL" method="post" target="_blank" class="flex flex-col sm:flex-row gap-3 justify-center mb-4">
-          <input type="email" name="EMAIL" placeholder="Enter email" required class="px-4 py-2 rounded text-gray-800" />
+          <input type="email" name="EMAIL" placeholder="Enter your email" required class="px-4 py-2 rounded text-gray-800" />
           <button type="submit" class="cta-button">Subscribe</button>
         </form>
 
-        <!-- HubSpot form embed (optional) - REPLACE with your HubSpot embed script if used -->
-        <!-- Example placeholder: replace data-portal-id / data-form-id with your HubSpot values -->
-        <div id="hubspot-form" class="mb-4">
-          <!-- If you use HubSpot, paste HubSpot's embed script in place of the_comment below.
-               Example (paste only if you use HubSpot):
-               <script src="https://js.hsforms.net/forms/v2.js"></script>
-               <script>
-                 hbspt.forms.create({ region: "na1", portalId: "YOUR_PORTAL_ID", formId: "YOUR_FORM_ID", target: "#hubspot-form" });
-               </script>
-          -->
-          <!-- HubSpot form placeholder - remove if not used -->
-        </div>
+        <!-- HUBSPOT FORM (OPTIONAL: uncomment & replace IDs to use) -->
+        <!--
+        <div id="hubspot-form" class="mb-4"></div>
+        <script src="https://js.hsforms.net/forms/v2.js"></script>
+        <script>
+          hbspt.forms.create({
+            region: "na1",
+            portalId: "YOUR_HUBSPOT_PORTAL_ID",
+            formId: "YOUR_HUBSPOT_FORM_ID",
+            target: "#hubspot-form"
+          });
+        </script>
+        -->
 
-        <!-- Google Drive eBook link -->
+        <!-- GOOGLE DRIVE EBOOK (REPLACE with your public Google Drive link) -->
         <div class="mt-4">
-          <a href="YOUR_GOOGLE_DRIVE_EBOOK_LINK" target="_blank" class="bg-white text-indigo-600 px-5 py-2 rounded-full shadow hover:bg-gray-100">📖 Download eBook (Google Drive)</a>
+          <a href="YOUR_GOOGLE_DRIVE_EBOOK_LINK" target="_blank" rel="noopener" class="bg-white text-indigo-600 px-5 py-2 rounded-full shadow hover:bg-gray-100">📖 Download eBook (Google Drive)</a>
         </div>
 
-        <!-- Zapier webhook example (to push signups to Trello via Zapier) -->
-        <!-- Replace YOUR_ZAPIER_WEBHOOK_URL with your Zapier webhook URL -->
-        <div class="mt-6 text-sm text-gray-200">
-          <p>Or use this quick form to create a Trello card (via Zapier):</p>
-          <form id="zapier-form" action="YOUR_ZAPIER_WEBHOOK_URL" method="POST" class="mt-3 flex flex-col sm:flex-row gap-2 justify-center" target="_blank">
+        <!-- BUY EBOOK BUTTON (REPLACE with your payment/shop link) -->
+        <div class="mt-4">
+          <a href="YOUR_BUY_EBOOK_LINK" target="_blank" rel="noopener" class="bg-yellow-400 text-gray-900 px-5 py-2 rounded-full shadow hover:brightness-95">💳 Buy eBook</a>
+        </div>
+
+        <!-- ZAPIER -> Trello webhook form (REPLACE webhook URL) -->
+        <div class="mt-6 text-sm text-indigo-100">
+          <p>Quick Trello card via Zapier:</p>
+          <form action="YOUR_ZAPIER_WEBHOOK_URL" method="POST" class="mt-3 flex flex-col sm:flex-row gap-2 justify-center" target="_blank">
             <input name="name" type="text" placeholder="Your name" class="px-3 py-2 rounded text-gray-800" required />
             <input name="email" type="email" placeholder="Email" class="px-3 py-2 rounded text-gray-800" required />
             <button type="submit" class="bg-white text-indigo-600 px-4 py-2 rounded">Send to Trello</button>
           </form>
-          <p class="mt-2 text-xs">This posts to your Zapier webhook — set Zapier to create a Trello card from the webhook payload.</p>
+          <p class="mt-2 text-xs">This posts to your Zapier webhook — set Zap to create Trello card from payload.</p>
         </div>
 
       </div>
@@ -234,52 +295,50 @@
     <footer class="bg-gray-900 text-gray-300 py-8">
       <div class="max-w-6xl mx-auto text-center">
         <p>© 2025 Rodrisa Ray. All rights reserved.</p>
-        <p class="text-sm mt-2">Built for Cloudflare Free Plan • Replace placeholders with your real IDs before publishing</p>
+        <p class="text-sm mt-2">Replace placeholders with real IDs (GA4, Mailchimp, HubSpot, Looker Studio, Zapier) before publishing.</p>
       </div>
     </footer>
+
   </main>
 
-  <!-- --- Scripts: tsParticles + small fade-in observer --- -->
-  <!-- tsParticles (lightweight) -->
+  <!-- SCRIPTS: tsParticles + fade-in observer -->
   <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js" async></script>
   <script>
-    // Initialize tsParticles (particles in hero)
-    (function(){
-      if(!window.tsParticles) return;
+    (function initParticles(){
+      if (!window.tsParticles) return;
       tsParticles.load("tsparticles", {
         particles: {
-          number: { value: 50, density: { enable: true, area: 800 } },
+          number: { value: 55, density: { enable: true, area: 900 } },
           color: { value: "#ffffff" },
           shape: { type: "circle" },
           opacity: { value: 0.7, random: true },
           size: { value: 2, random: true },
-          move: { enable: true, speed: 0.9, direction: "none", outModes: { default: "out" } },
+          move: { enable: true, speed: 0.9, outModes: { default: "out" } },
           links: { enable: false }
         },
-        interactivity: { events: { onhover: { enable: true, mode: "repulse" } }, modes: { repulse: { distance: 100 } } },
+        interactivity: {
+          events: { onhover: { enable: true, mode: "repulse" } },
+          modes: { repulse: { distance: 90 } }
+        },
         detectRetina: true
       });
     })();
-  </script>
 
-  <!-- Fade-in on scroll (small, performant) -->
-  <script>
-    (function(){
+    // small fade-in on scroll
+    (function fadeInObserver(){
       const els = document.querySelectorAll('.fade-in');
-      if('IntersectionObserver' in window){
-        const obs = new IntersectionObserver(entries=>{
-          entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); obs.unobserve(e.target); } });
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries, o) => {
+          entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); o.unobserve(e.target); } });
         }, { threshold: 0.12 });
-        els.forEach(el=>obs.observe(el));
+        els.forEach(el => obs.observe(el));
       } else {
-        // fallback for very old browsers
-        els.forEach(el=>el.classList.add('show'));
+        els.forEach(el => el.classList.add('show'));
       }
     })();
   </script>
 
-  <!-- OPTIONAL: HubSpot embed script (if you use HubSpot forms) -->
-  <!-- Replace YOUR_HUBSPOT_PORTAL_ID and YOUR_HUBSPOT_FORM_ID as needed and uncomment -->
+  <!-- OPTIONAL: HubSpot embed (uncomment & replace IDs if used) -->
   <!--
   <script src="https://js.hsforms.net/forms/v2.js"></script>
   <script>
@@ -291,9 +350,6 @@
     });
   </script>
   -->
-
-  <!-- OPTIONAL: Google Drive viewer script is not required; links open Drive directly -->
-  <!-- HubSpot, Mailchimp, GA4, Looker Studio, Zapier require you to paste real IDs/URLs -->
 
 </body>
 </html>
